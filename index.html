@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173c35">
+  <title>Nosso Financeiro</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #20352f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      padding: 30px 24px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.07);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0;
+      font-size: 25px;
+      color: #173c35;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #718078;
+      margin: 10px 0 30px;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 16px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce5df;
+      border-radius: 10px;
+      font-size: 16px;
+      outline-color: #367b65;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 24px;
+      border: none;
+      border-radius: 10px;
+      background: #1d5948;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #mensagem {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 18px;
+      color: #a04435;
+    }
+
+    .rodape {
+      text-align: center;
+      font-size: 12px;
+      color: #89958e;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">🏡</div>
+
+    <h1>Nosso Financeiro</h1>
+
+    <p class="subtitle">
+      Nossa vida, nossas contas, nosso planejamento.
+    </p>
+
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="Digite seu e-mail"
+        required
+      >
+
+      <label for="senha">Senha</label>
+      <input
+        id="senha"
+        type="password"
+        placeholder="Digite sua senha"
+        required
+      >
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p id="mensagem"></p>
+
+    <div class="rodape">
+      Carteira financeira compartilhada ❤️
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // Vamos conectar ao Supabase na próxima etapa.
+    const SUPABASE_URL = "COLOCAREMOS_A_URL_AQUI";
+    const SUPABASE_ANON_KEY = "COLOCAREMOS_A_CHAVE_AQUI";
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const mensagem = document.getElementById("mensagem");
+
+      if (
+        SUPABASE_URL === "COLOCAREMOS_A_URL_AQUI" ||
+        SUPABASE_ANON_KEY === "COLOCAREMOS_A_CHAVE_AQUI"
+      ) {
+        mensagem.textContent = "A conexão com o banco ainda será configurada.";
+        return;
+      }
+
+      const supabase = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+
+      mensagem.textContent = "Verificando acesso...";
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password: senha
+      });
+
+      if (error) {
+        mensagem.textContent = "Não foi possível entrar. Confira seus dados.";
+        return;
+      }
+
+      mensagem.textContent = "Login realizado! Vamos preparar o painel financeiro.";
+    });
+  </script>
+</body>
+</html>
